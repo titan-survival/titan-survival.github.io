@@ -181,7 +181,7 @@ function startGame(slot, saveData, meta) {
 }
 
 // ---------- access gate ----------
-const PASS_HASH = '9baf3a40312f39849f46dad1040f2f039f1cffa1238c41e9db675315cfad39b6';
+const PASS_HASH = '428609da2b2db6b149abf50f7bf55b27a138bd00de96eb0e77b678d2cbc69056';
 const UNLOCK_KEY = 'titan_survival_unlocked';
 
 async function sha256(text) {
@@ -209,7 +209,7 @@ function showLock() {
   host.querySelector('#lock-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     audio.init();
-    const ok = (await sha256(input.value.trim().toLowerCase())) === PASS_HASH;
+    const ok = (await sha256(input.value.trim())) === PASS_HASH;
     if (ok) {
       try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch { /* ignore */ }
       audio.play('missionComplete');
